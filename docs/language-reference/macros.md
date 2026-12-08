@@ -7,6 +7,7 @@ tags:
 ---
 
 import WipDisclaimer from '../snippets/common/_wip-disclaimer.md'
+import SinceVersion from '../../src/components/SinceVersion';
 
 # Macros
 
@@ -145,7 +146,56 @@ Configuring the Email Settings within an Email Source you can use these macros f
 
 The outcome would look something like this `subject: Test (from: test@layline.io, received: 2024-05-03T12:13:03Z)`
 
+### json: <SinceVersion version="2.5.25" />
 
+The prefix `json` reads a value out of a JSON document using a [JSONPath](https://github.com/json-path/JsonPath) expression.
+
+Syntax: `` ${json:<json-path>:<json-document>} ``
+
+| Example | Result |
+|---------|--------|
+| `` ${json:$.name:{"name":"Layline"}} `` | `Layline` |
+| `` ${json:$.count:{"count":3}} `` | `3` |
+| `` ${json:$.items[1]:{"items":["first","second"]}} `` | `second` |
+
+Scalar results are returned as strings. Nested objects and arrays are returned as JSON.
+
+The substitutor treats the first `}` as the end of the variable, so a JSON document that itself contains braces should be supplied through a nested variable (engine substitution-in-variables is enabled):
+
+```
+${json:$.name:${lay:document}}
+```
+
+If `document` is `{"name":"Ada"}`, that expands to `Ada`. Colons inside the JSON (for example in URLs) are preserved.
+
+A missing path or invalid JSON does not expand to a value.
+
+### yaml: <SinceVersion version="2.5.25" />
+
+The prefix `yaml` is the same idea for YAML documents: a JSONPath into the YAML, then the document.
+
+Syntax: `` ${yaml:<json-path>:<yaml-document>} ``
+
+| Example | Result |
+|---------|--------|
+| `` ${yaml:$.name:name: Layline} `` | `Layline` |
+| `` ${yaml:$.items[1]:items:\n  - first\n  - second} `` | `second` |
+
+Nested maps are returned as YAML. Multi-line YAML should also go through a nested variable so braces and newlines are not eaten by the substitutor:
+
+```
+${yaml:$.person.name:${lay:document}}
+```
+
+If `document` is:
+
+```yaml
+person:
+  name: Ada
+  age: 37
+```
+
+that expands to `Ada`.
 
 ### Other Prefixes
 

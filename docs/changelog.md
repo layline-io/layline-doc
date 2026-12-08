@@ -17,6 +17,10 @@ All notable changes to layline.io by release.
 
 ## [2.5.25] - 2026-11-20
 
+### Improvements
+- **VFS ZipDir is faster**: The Virtual File System `ZipDir` service function was optimized for large directories. The response now includes `Milliseconds` (elapsed time) alongside `BytesWritten`.
+- **`${json:...}` and `${yaml:...}` string lookups**: Configuration strings can now expand JSON and YAML lookups via `${json:<json-path>:<document>}` and `${yaml:<json-path>:<document>}`. Nested variables (for example `${json:$.name:${lay:document}}`) keep braces inside the document from ending the macro early.
+
 ### Bug Fixes
 - **Alarm Center custom filters now apply**: Selecting or saving a named alarm filter actually filters the list. Previously the dropdown could keep showing a filter that never took effect, and editing the already-selected filter did not re-apply it.
 - **Log file views reload after pagination**: Filtered log tables now refresh their rows when pagination info returns, including after the second page-info request. Previously a filter could stick on the first page of results.

@@ -74,7 +74,7 @@ If you want this restriction, then enter the names of the `Required Roles` here.
 |----------|-------------|
 | `ListDir` | List the contents of a directory. <SinceVersion version="2.5.10" /> |
 | `DeleteDir` | Delete a directory and all contents **recursively**. Use with caution. <SinceVersion version="2.5.10" /> |
-| `ZipDir` | Create a zip archive from a directory. <SinceVersion version="2.5.10" /> |
+| `ZipDir` | Create a zip archive from a directory. <SinceVersion version="2.5.10" /> Large directories zip faster <SinceVersion version="2.5.25" />. |
 
   </TabItem>
 </Tabs>
@@ -268,7 +268,8 @@ Most functions return a response object with a `data` field:
 | `FileExists` | `true` or `false` |
 | `ReadFile` | Object with `content` (string) and `contentType` |
 | `ListDir` | Array of entries. Each entry has `name`, `path`, `isDirectory`, `size`, and `modified`. |
-| `CopyFile`, `MoveFile`, `DeleteFile`, `WriteFile`, `DeleteDir`, `ZipDir` | Typically empty or null on success. Check for exceptions to detect errors. |
+| `CopyFile`, `MoveFile`, `DeleteFile`, `WriteFile`, `DeleteDir` | Typically empty or null on success. Check for exceptions to detect errors. |
+| `ZipDir` | Object with `BytesWritten` (archive size in bytes) and `Milliseconds` (how long the zip took). <SinceVersion version="2.5.25" /> |
 
 ---
 
