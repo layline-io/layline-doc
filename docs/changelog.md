@@ -7,6 +7,14 @@ description: User-facing release notes for layline.io — breaking changes, feat
 
 All notable changes to layline.io by release.
 
+## [2.5.26] - 2026-11-27
+
+### Improvements
+- **S3 Sink — temporary objects**: Optional **Use temporary objects** writes to a temporary S3 key and copies it to the final name on commit (deleted on rollback), matching file-sink semantics. Default: disabled.
+- **S3 Sink logging**: Stream audit and engine logs now record S3 object copy and delete during commit and rollback, including failures.
+
+---
+
 ## [2.5.25] - 2026-11-20
 
 ### Bug Fixes

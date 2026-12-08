@@ -9,6 +9,7 @@ tags:
 ---
 
 import WipDisclaimer from '../../../snippets/common/_wip-disclaimer.md'
+import SinceVersion from '../../../../src/components/SinceVersion';
 
 # Sink S3
 
@@ -79,8 +80,26 @@ Select the [AWS Connection](/docs/assets/workflow-assets/connections/asset-conne
 * **`Include sub folders (5)`**: Check this box if you want sub-folders to be included when querying the source.
   This means that all objects from sub-folders within a bucket/prefix combination will be considered for processing.
 
+* **`Use temporary objects`** <SinceVersion version="2.5.26" />  When enabled, the sink writes to a temporary S3 object first and only copies it to the final object name when the stream commits, the same pattern file sinks use with a temporary directory. Default: disabled.
+
+  The temporary key is the output name plus a UUID (no dashes), under the same bucket prefix / output path as the final object. On commit, layline.io copies that object to the final name and deletes the temporary object. On rollback, the temporary object is deleted and the final name is never created. Stream audit and engine logs record the copy and delete (including failures).
+
+<!-- SCREENSHOT: S3 Sink Settings, showing the Use temporary objects checkbox (enabled) below Include sub folders, with bucket/prefix fields visible -->
+
 While you are entering and changing S3 bucket parameters, layline.io frequently tries to connect to the endpoint and retrieve bucket and prefix information.
 The status of these attempts is displayed at the bottom of the group box.
+
+## Behavior
+
+When **Use temporary objects** is disabled, the sink uploads directly to the calculated object name. Downstream readers can see a partial object if they list or get that key before the stream commits.
+
+When **Use temporary objects** is enabled:
+
+1. The sink uploads to a temporary key (output name + UUID).
+2. On successful commit, the temporary object is copied to the final key and then deleted.
+3. If the stream rolls back, the temporary object is deleted and the final key is not written.
+
+This matches file sinks that write into a temporary directory and move the file on commit.
 
 ## Related Topics
 
