@@ -80,7 +80,7 @@ Select the [AWS Connection](/docs/assets/workflow-assets/connections/asset-conne
 * **`Include sub folders (5)`**: Check this box if you want sub-folders to be included when querying the source.
   This means that all objects from sub-folders within a bucket/prefix combination will be considered for processing.
 
-* **`Use temporary objects`** <SinceVersion version="2.5.26" /> *(inheritable)* — When enabled, the sink writes to a temporary S3 object first and only copies it to the final object name when the stream commits, the same pattern file sinks use with a temporary directory. Default: disabled.
+* **`Use temporary objects`** <SinceVersion version="2.5.26" />  When enabled, the sink writes to a temporary S3 object first and only copies it to the final object name when the stream commits, the same pattern file sinks use with a temporary directory. Default: disabled.
 
   The temporary key is the output name plus a UUID (no dashes), under the same bucket prefix / output path as the final object. On commit, layline.io copies that object to the final name and deletes the temporary object. On rollback, the temporary object is deleted and the final name is never created. Stream audit and engine logs record the copy and delete (including failures).
 
