@@ -7,6 +7,13 @@ description: User-facing release notes for layline.io — breaking changes, feat
 
 All notable changes to layline.io by release.
 
+## [2.5.27] - 2026-12-09
+
+### Bug Fixes
+- **VFS connection test path can read files**: When **Test Settings → Local filesystem path** is set, mount-point test reads now use the same path normalization as production mounts. Previously the test overlay could fail to read files that work at runtime.
+
+---
+
 ## [2.5.26] - 2026-11-27
 
 ### Improvements

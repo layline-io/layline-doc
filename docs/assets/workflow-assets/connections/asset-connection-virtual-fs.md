@@ -9,6 +9,7 @@ tags:
 ---
 
 import WipDisclaimer from '../../../snippets/common/_wip-disclaimer.md'
+import SinceVersion from '../../../../src/components/SinceVersion';
 
 # Connection Virtual File System
 
@@ -107,13 +108,15 @@ When **SharePoint** is selected, configure the following:
 
 ![Test Settings (Virtual File System Connection)](./.asset-connection-virtual-fs_images/vfs-connection-test-settings.png "Test Settings (Virtual File System Connection)")
 
-**Local filesystem path** — A local filesystem path used for testing connectivity during configuration. This path is not used at runtime — it is only a probe target for the configuration-time connection test.
+**Local filesystem path** — A local filesystem path used for testing connectivity during configuration. This path is not used at runtime — it is only a probe target for the configuration-time connection test. When set, mount points are resolved against this local directory instead of their production target paths.
+
+Test overlay paths are normalized the same way as production mounts, so file reads during the test succeed for the same path shapes you use at runtime. <SinceVersion version="2.5.27" />
 
 ## Behavior
 
 The Virtual File System Connection itself performs no I/O. Its only runtime purpose is to resolve mount point paths for child Source and Sink assets. All actual file operations are delegated to the configured mount point backends at workflow execution time.
 
-Validation of mount point paths occurs when a child asset that uses this connection is saved or deployed.
+Validation of mount point paths occurs when a child asset that uses this connection is saved or deployed. If **Local filesystem path** is set, that validation/test uses the local overlay rather than the production backend.
 
 ## See Also
 
