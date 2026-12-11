@@ -7,6 +7,13 @@ description: User-facing release notes for layline.io — breaking changes, feat
 
 All notable changes to layline.io by release.
 
+## [2.5.28] - 2026-12-10
+
+### Improvements
+- **SMB idle timeout default is 5 minutes**: Idle SMB sessions now close after 5 minutes of inactivity instead of 60 seconds, so quiet periods are less likely to drop the connection. This is a runtime default; Config Center does not expose the setting.
+
+---
+
 ## [2.5.27] - 2026-12-09
 
 ### Bug Fixes
