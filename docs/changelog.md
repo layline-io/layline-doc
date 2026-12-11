@@ -11,6 +11,10 @@ All notable changes to layline.io by release.
 
 ### Improvements
 - **SMB idle timeout default is 5 minutes**: Idle SMB sessions now close after 5 minutes of inactivity instead of 60 seconds, so quiet periods are less likely to drop the connection. This is a runtime default; Config Center does not expose the setting.
+- **SQS Source shows AWS polling and message-count limits**: Queue editor labels now read **Polling duration [0...20 sec]** and **Maximum message count [1...10]**. Values outside those Amazon SQS API ranges are clamped at runtime. Empty polling duration still defaults to 20 seconds.
+
+### Bug Fixes
+- **SQS Source reports the correct error for invalid Maximum message count**: Parse failures on Maximum message count now report `illegal maximum message count value` instead of the polling-duration status.
 
 ---
 
