@@ -76,6 +76,10 @@ Existing Sources that were configured with a single queue URL are migrated autom
 
 ![](.asset-source-sqs_images/image_2026-10-27-21-30-32.png)
 
+<!-- SCREENSHOT: SQS Source queue editor after selecting a queue, Name & Description group, showing labels "Polling duration [0...20 sec]" and "Maximum message count [1...10]" (plus Queue name, Queue description, SQS Queue URL, Visibility timeout [sec]). Save as docs/assets/workflow-assets/sources/.asset-source-sqs_images/sqs-queue-aws-limits.png -->
+
+Queue field labels include the Amazon SQS API ranges so the limits are visible while you edit. <SinceVersion version="2.5.28" /> Runtime still clamps values that sit outside those ranges.
+
 Use **Add a queue** to add an entry. New queues are named `NewQueue` (`NewQueue2`, `NewQueue3`, … if that name is already taken). Select a queue in the list to edit it. You can sort the list A–Z / Z–A, copy a queue, and paste it as a new entry.
 
 Once you pick an SQS Connection above, the system tries to test the connection and shows available queues in the **SQS Queue URL** drop-down. You can also type a URL, or use $\{...\} macros to expand variables defined in [environment variables](/docs/assets/workflow-assets/resources/asset-resource-environment).
@@ -88,15 +92,15 @@ Once you pick an SQS Connection above, the system tries to test the connection a
 
 - **SQS Queue URL** — The queue to read from. Select from the drop-down or enter a URL / macro.
 
-- **Polling duration [sec]** — Configuring the value 0 in here, SQS "short polling" is activated and the request will only query a subset of the servers to find messages.
+- **Polling duration [0...20 sec]** — Configuring the value 0 in here, SQS "short polling" is activated and the request will only query a subset of the servers to find messages.
 Amazon SQS sends the response right away, even if the query found no messages.
 Configuring any value greater than 0 in here, SQS "long polling" is activated and the request will query all of the servers for messages.
 Amazon SQS sends a response after it collects at least one available message, up to the `Maximum message count` specified in the request.
 Amazon SQS sends an empty response only if the here configured polling wait time expires. Find more details about [SQS Short and Long Polling](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html) through the link.
-Default if empty: `20`. Values are clamped to 0–20 seconds (Amazon SQS long-poll maximum).
+Default if empty: `20` seconds. Values below 0 are treated as 0; values above 20 are clamped to 20 (Amazon SQS `WaitTimeSeconds` maximum). A value that cannot be parsed reports `illegal polling duration value`.
 
-- **Maximum message count** — Relates to the message polling behavior described above: whichever configured limit is reached first, the querying of messages will end after `Maximum message count` or elapsed `Polling duration [sec]`.
-Default: `10`. Values are clamped to 1–10.
+- **Maximum message count [1...10]** — Relates to the message polling behavior described above: whichever configured limit is reached first, the querying of messages will end after `Maximum message count` or elapsed `Polling duration`.
+Default if empty: `10`. Values below 1 are treated as 1; values above 10 are clamped to 10 (Amazon SQS `MaxNumberOfMessages` maximum). A value that cannot be parsed reports `illegal maximum message count value` rather than the polling-duration status. <SinceVersion version="2.5.28" />
 
 - **Visibility timeout [sec]** — The visibility timeout begins when Amazon SQS returns a message. During this time, the consumer has to process and delete the message.
 You can define this timeout period here. After the visibility timeout period the message becomes visible to other consumers again if it is not deleted.

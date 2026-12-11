@@ -7,6 +7,16 @@ description: User-facing release notes for layline.io — breaking changes, feat
 
 All notable changes to layline.io by release.
 
+## [2.5.28] - 2026-12-10
+
+### Improvements
+- **SQS Source shows AWS polling and message-count limits**: Queue editor labels now read **Polling duration [0...20 sec]** and **Maximum message count [1...10]**. Values outside those Amazon SQS API ranges are clamped at runtime. Empty polling duration still defaults to 20 seconds.
+
+### Bug Fixes
+- **SQS Source reports the correct error for invalid Maximum message count**: Parse failures on Maximum message count now report `illegal maximum message count value` instead of the polling-duration status.
+
+---
+
 ## [2.5.27] - 2026-12-09
 
 ### Bug Fixes
